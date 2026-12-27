@@ -1,11 +1,12 @@
 # Variáveis principais
 # chmod +x criacao.sh
 # sed -i 's/\r$//' criacao.sh
+# export VM_PASSWORD='<sua-senha>'
 # ./criacao.sh
 GRUPO=nexusverde
 LOCATION=canadacentral
 USER=azureuser
-PASSWORD='Fiap@Cloud2026'
+PASSWORD="${VM_PASSWORD:?Defina VM_PASSWORD antes de rodar}"
 
 RG=rg-$GRUPO
 VNET=vnet-$GRUPO
@@ -75,7 +76,7 @@ az vm create \
   --name $VM \
   --image Ubuntu2204 \
   --admin-username $USER \
-  --admin-password $PASSWORD \
+  --admin-password "$PASSWORD" \
   --authentication-type password \
   --size Standard_D2s_v3 \
   --vnet-name $VNET \

@@ -110,6 +110,7 @@ docker run --name h2-566022 -d \
 --network nexusverde-network \
 -p 1521:1521 \
 -v h2-566022-data:/opt/h2-data \
+-e H2_PASSWORD='<sua-senha>' \
 h2-nexusverde
 ```
 
@@ -127,6 +128,7 @@ docker build --no-cache -f Dockerfile.api -t nexusverde-api .
 docker run --name nexusverde-566022 -d \
 --network nexusverde-network \
 -p 8080:8080 \
+-e SPRING_DATASOURCE_PASSWORD='<sua-senha>' \
 nexusverde-api
 ```
 
@@ -209,7 +211,7 @@ carlos
 Senha:
 
 ```text
-fiapcloud
+<sua-senha>
 ```
 
 ## 13. Executar Consultas SQL
